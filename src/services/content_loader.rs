@@ -1,7 +1,7 @@
 use std::{collections::HashSet, fs};
 use gray_matter::{Matter, ParsedEntity, engine::YAML};
 
-use crate::models::{blog_post::BlogPost, frontmatter::FrontMatter};
+use crate::{models::{blog_post::BlogPost, frontmatter::FrontMatter}, services::markdown::render_markdown};
 
 pub fn load_posts() -> Result<Vec<BlogPost>, Box<dyn std::error::Error>> {
     let matter = Matter::<YAML>::new();
@@ -25,10 +25,8 @@ pub fn load_posts() -> Result<Vec<BlogPost>, Box<dyn std::error::Error>> {
             summary: frontmatter.summary,
             published: frontmatter.published,
             tags: frontmatter.tags,
-            markdown: parsed.content,
+            html: render_markdown(&parsed.content),
         };
-
-        
 
         posts.push(post);
     }

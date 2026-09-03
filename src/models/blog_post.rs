@@ -8,5 +8,5 @@ pub struct BlogPost {
     pub summary: String,
     pub published: NaiveDate,
     pub tags: Vec<String>,
-    pub markdown: String,
+    pub html: String,
 }
