@@ -1,8 +1,10 @@
+use std::sync::Arc;
+
 use axum::Router;
 use tokio::net::TcpListener;
 use tower_http::services::ServeDir;
 
-use crate::state::AppState;
+use crate::{services::content_loader::load_posts, state::AppState};
 
 mod models;
 mod routes;
@@ -11,7 +13,9 @@ mod state;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let state = AppState {};
+    let state = AppState {
+        posts: Arc::new(load_posts()?),
+    };
     let routes = Router::new()
         .merge(routes::router())
         .nest_service("/static", ServeDir::new("static"))
