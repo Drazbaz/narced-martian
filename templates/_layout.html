@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Narced Martian • {% block title %}{% endblock %}</title>
+    <meta 
+        name="description" 
+        content="Field notes from a marine biologist, scuba diver and software developer. Thoughts on software engineering, cars, cycling, conservation and life beneath the surface."
+    >
+    <meta property="og:title" content="Narced Martian">
+    <meta
+        property="og:description"
+        content="Field notes from a marine biologist, scuba diver and software developer."
+    >
+    <meta property="og:type" content="website">
+    <link rel="shortcut icon" href="/static/images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <main>
+        {%~ block content %}{% endblock ~%}
+    </main>
+</body>
+</html>
