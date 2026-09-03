@@ -1,0 +1,27 @@
+:root {
+    --background: #262628;
+    --text: #e5e7eb;
+    --muted: #8892a0;
+    --accent: #b66444;
+}
+
+* {
+    margin: 0;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--background);
+    color: var(--text);
+}
+
+body {
+    min-height: 100vh;
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+}
