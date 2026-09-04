@@ -1,14 +1,22 @@
-use askama::Template;
-use axum::{Router, routing::get};
+use std::sync::Arc;
 
-use crate::{routes::HtmlTemplate, state::AppState};
+use askama::Template;
+use axum::{Router, extract::State, routing::get};
+
+use crate::{models::blog_post::BlogPost, routes::HtmlTemplate, state::AppState};
 
 #[derive(Debug, Template)]
 #[template(path="pages/index.html")]
-struct IndexTemplate;
+pub struct IndexTemplate {
+    pub posts: Vec<BlogPost>
+}
 
-async fn index_handler() -> HtmlTemplate<IndexTemplate> {
-    HtmlTemplate(IndexTemplate)
+pub async fn index_handler(
+    State(state): State<AppState>,
+) -> HtmlTemplate<IndexTemplate> {
+    HtmlTemplate(IndexTemplate {
+        posts: state.posts.to_vec(),
+    })
 }
 
 pub fn router() -> Router<AppState> {

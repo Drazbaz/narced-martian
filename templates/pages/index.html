@@ -6,4 +6,11 @@
 
 {%- block content -%}
 <h1>Index</h1>
+
+{% for post in posts %}
+<span>{{ post.title }}</span>
+<span>{{ post.summary }} {{post.published}}</span>
+{{post.html|safe}}
+{% endfor %}
+
 {%- endblock -%}
