@@ -1,10 +1,15 @@
 :root {
     --background: #262628;
+    --border: #303336;
     --text: #e5e7eb;
     --muted: #8892a0;
     --accent: #b66444;
+
+    --gap: .750rem;
+    --radius: .375rem;
 }
 
+/* Global Resets */
 * {
     margin: 0;
 }
@@ -24,4 +29,29 @@ body {
     min-height: 100vh;
     line-height: 1.5;
     text-rendering: optimizeLegibility;
+    font-family: "Figtree", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.post {
+    display: flex;
+    gap: var(--gap);
+    padding: var(--gap);
+    border-bottom: solid 1px var(--border);
+
+    .post-avatar {
+        img {
+            height: 3em;
+            border-radius: var(--radius);
+        }
+    }
+
+    .post-preview {
+        display: flex;
+        flex-direction: column;
+    }
 }

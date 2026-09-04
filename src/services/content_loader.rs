@@ -22,7 +22,7 @@ pub fn load_posts() -> Result<Vec<BlogPost>, Box<dyn std::error::Error>> {
         let post = BlogPost {
             title: frontmatter.title,
             slug: frontmatter.slug,
-            summary: frontmatter.summary,
+            excerpt: frontmatter.excerpt,
             published: frontmatter.published,
             tags: frontmatter.tags,
             html: render_markdown(&parsed.content),

@@ -5,12 +5,20 @@
 {%- endblock -%}
 
 {%- block content -%}
-<h1>Index</h1>
+    <h1>Index</h1>
 
-{% for post in posts %}
-<span>{{ post.title }}</span>
-<span>{{ post.summary }} {{post.published}}</span>
-{{post.html|safe}}
-{% endfor %}
+    {% for post in posts %}
+        <article class="post">
+            <div class="post-avatar">
+                <img src="/static/images/avatar.webp" alt="avatar">
+            </div>
+            <div class="post-preview">
+                <p>The Narced Martian</p>
+                <time class="muted" datetime="{{post.published}}">{{post.published}}</time>
+                <strong>{{post.title}}</strong>
+                <p>{{post.excerpt}}</p>
+            </div>
+        </article>
+    {% endfor %}
 
 {%- endblock -%}

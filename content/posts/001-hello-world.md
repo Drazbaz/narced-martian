@@ -1,7 +1,7 @@
 ---
 title: Hello World
 slug: hello-world
-summary: First post.
+excerpt: Narced Martian is now online.
 published: 2026-09-03
 tags:
   - site
@@ -10,4 +10,4 @@ tags:
 
 # Hello World
 
-Narced Martian is now online.
+Narced Martian is now online. Well not quite. I guess it's online in testing, you could say..
