@@ -17,6 +17,13 @@
                 <time class="muted" datetime="{{post.published}}">{{post.published}}</time>
                 <strong>{{post.title}}</strong>
                 <p>{{post.excerpt}}</p>
+
+                <div class="post-tags">
+                    {% for tag in post.tags %}
+                        <div class="post-tag">{{tag}}</div>
+                    {% endfor %}
+                </div>
+
             </div>
         </article>
     {% endfor %}

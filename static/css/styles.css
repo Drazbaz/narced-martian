@@ -3,7 +3,7 @@
     --border: #303336;
     --text: #e5e7eb;
     --muted: #8892a0;
-    --accent: #b66444;
+    --accent: #562618;
 
     --gap: .750rem;
     --radius: .375rem;
@@ -53,5 +53,17 @@ body {
     .post-preview {
         display: flex;
         flex-direction: column;
+
+        .post-tags {
+            display: flex;
+            gap: var(--gap);
+            margin-top: var(--gap);
+
+            .post-tag {
+                background-color: var(--border);
+                border-radius: var(--radius);
+                padding: 0 var(--gap);
+            }
+        }
     }
 }
