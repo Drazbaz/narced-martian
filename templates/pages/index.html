@@ -5,11 +5,22 @@
 {%- endblock -%}
 
 {%- block content -%}
-    <h1>Index</h1>
+    <section class="hero">
+        <img src="/static/images/hero.webp" alt="hero image" class="hero-image">
+        <div class="hero-profile">
+            <div class="profile-text">
+                <p>The Narced Martian</p>
+                <p>A good man is a friend of all living things</p>
+            </div>
+            <div class="avatar">
+                <img src="/static/images/avatar.webp" alt="avatar">
+            </div>
+        </div>
+    </section>
 
     {% for post in posts %}
         <article class="post-item">
-            <section class="post-avatar">
+            <section class="avatar">
                 <img src="/static/images/avatar.webp" alt="avatar">
             </section>
            <section class="post-info">
