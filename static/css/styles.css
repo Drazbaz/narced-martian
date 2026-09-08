@@ -37,7 +37,12 @@ body {
     color: var(--muted);
 }
 
-.post {
+.rule {
+    border-bottom: solid 1px var(--border);
+    margin-block: var(--gap);
+}
+
+.post-item {
     display: flex;
     gap: var(--gap);
     padding: var(--gap);
@@ -50,9 +55,19 @@ body {
         }
     }
 
-    .post-preview {
+    .post-info {
         display: flex;
         flex-direction: column;
+
+        .post-preview {
+            text-decoration: none;
+            color: var(--text);
+    
+            .text-preview {
+                margin-top: var(--gap);
+                font-size: larger;
+            }
+        }
 
         .post-tags {
             display: flex;
@@ -65,5 +80,22 @@ body {
                 padding: 0 var(--gap);
             }
         }
+    }
+}
+
+.post {
+    padding: var(--gap);
+    display: flex;
+    flex-direction: column;
+
+    .author-info {
+        display: flex;
+        gap: var(--gap);
+    }
+
+    .post-body {
+        * {
+            margin-bottom: var(--gap);
+        };
     }
 }

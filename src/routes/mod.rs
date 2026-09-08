@@ -3,6 +3,7 @@ use axum::{Router, http::StatusCode, response::{Html, IntoResponse, Response}};
 
 use crate::state::AppState;
 
+pub mod blog;
 pub mod index;
 pub mod healthcheck;
 
@@ -24,4 +25,5 @@ pub fn router() -> Router<AppState> {
     Router::new()
     .merge(index::router())
     .merge(healthcheck::router())
+    .merge(blog::router())
 }

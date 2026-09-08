@@ -9,7 +9,7 @@ pub struct IndexTemplate {
     pub posts: Vec<BlogPost>
 }
 
-pub async fn index_handler(
+async fn index_handler(
     State(state): State<AppState>,
 ) -> HtmlTemplate<IndexTemplate> {
     HtmlTemplate(IndexTemplate {

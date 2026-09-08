@@ -1,0 +1,20 @@
+{% extends "_layout.html" %}
+
+{%- block title -%}
+    {{post.title}}
+{%- endblock -%}
+
+{%- block content -%}
+    <article class="post">
+        <h1 class="muted">{{post.title}}</h1>
+        <p class="muted">{{post.excerpt}}</p>
+        <hr class="rule">
+        <section class="author-info muted">
+            <p>The Narced Martian</p>
+            <time class="muted" datetime="{{post.published}}">{{post.published}}</time>
+        </section>
+        <section class="post-body">
+            {{post.html|safe}}
+        </section>
+    </article>
+{%- endblock -%}

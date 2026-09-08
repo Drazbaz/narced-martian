@@ -8,6 +8,6 @@ tags:
   - rust
 ---
 
-# Hello World
+## Hello World
 
 Narced Martian is now online. Well not quite. I guess it's online in testing, you could say..
