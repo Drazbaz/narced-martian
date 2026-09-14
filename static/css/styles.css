@@ -1,4 +1,5 @@
 :root {
+    --aside-background: #19191a;
     --background: #262628;
     --border: #303336;
     --text: #e5e7eb;
@@ -26,11 +27,26 @@ html {
 }
 
 body {
+    display: flex;
     min-height: 100vh;
     line-height: 1.5;
     text-rendering: optimizeLegibility;
     font-family: "Figtree", sans-serif;
     font-optical-sizing: auto;
+}
+
+aside {
+    background-color: var(--aside-background);
+    max-width: 16rem;
+    padding: var(--gap);
+
+    img {
+        width: 100%;
+    }
+}
+
+main {
+    flex: 1 1 0%;
 }
 
 h1, h2 {
@@ -62,6 +78,7 @@ h1, h2 {
         width: 100%;
         object-fit: cover;
         object-position: center 38%;
+        transform: scaleX(-1);
     }
 
     .hero-profile {
