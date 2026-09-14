@@ -77,6 +77,10 @@ h1, h2 {
     }
 }
 
+.post-items {
+    padding: var(--gap);
+}
+
 .post-item {
     display: flex;
     gap: var(--gap);
