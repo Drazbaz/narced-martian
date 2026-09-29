@@ -26,9 +26,25 @@
         <a href="/">
             <img src="../static/images/logo.webp" alt="logo" class="logo">
         </a>
-        <a href="/">Now</a>
-        <a href="/">About</a>
-        <a href="/">Sitemap</a>
+        <ul class="side-nav">
+            <li class="side-nav-item">
+                <a
+                    class="side-nav-link" href="/"
+                    {% if current_path == ActivePath::Home %} aria-current="page" {% endif %}
+                >
+                    Home
+                </a>
+            </li>
+            <li class="side-nav-item">
+                <a class="side-nav-link" href="/">About</a>
+            </li>
+            <li class="side-nav-item">
+                <a class="side-nav-link" href="/">Now</a>
+            </li>
+            <li class="side-nav-item">
+                <a class="side-nav-link" href="/">Sitemap</a>
+            </li>
+        </ul>
     </aside>
     <main>
         {%~ block content %}{% endblock ~%}

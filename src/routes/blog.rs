@@ -1,12 +1,13 @@
 use askama::Template;
 use axum::{Router, extract::{Path, State}, http::StatusCode, routing::get};
 
-use crate::{models::blog_post::BlogPost, routes::HtmlTemplate, state::AppState};
+use crate::{models::blog_post::BlogPost, routes::{ActivePath, HtmlTemplate}, state::AppState};
 
 #[derive(Debug, Template)]
 #[template(path="pages/post.html")]
 pub struct  PostTemplate {
     post: BlogPost,
+    current_path: ActivePath
 }
 
 async fn post_handler(
@@ -20,7 +21,10 @@ async fn post_handler(
         .cloned()
         .ok_or(StatusCode::NOT_FOUND)?;
 
-    Ok(HtmlTemplate(PostTemplate { post }))
+    Ok(HtmlTemplate(PostTemplate {
+        post,
+        current_path: ActivePath::Home
+    }))
 }
 
 pub fn router() -> Router<AppState> {

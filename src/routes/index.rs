@@ -1,12 +1,13 @@
 use askama::Template;
 use axum::{Router, extract::State, routing::get};
 
-use crate::{models::blog_post::BlogPost, routes::HtmlTemplate, state::AppState};
+use crate::{models::blog_post::BlogPost, routes::{ActivePath, HtmlTemplate}, state::AppState};
 
 #[derive(Debug, Template)]
 #[template(path="pages/index.html")]
 pub struct IndexTemplate {
-    pub posts: Vec<BlogPost>
+    pub posts: Vec<BlogPost>,
+    pub current_path: ActivePath,
 }
 
 async fn index_handler(
@@ -14,6 +15,7 @@ async fn index_handler(
 ) -> HtmlTemplate<IndexTemplate> {
     HtmlTemplate(IndexTemplate {
         posts: state.posts.to_vec(),
+        current_path: ActivePath::Home,
     })
 }
 

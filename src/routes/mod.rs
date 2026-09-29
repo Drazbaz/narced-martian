@@ -21,6 +21,11 @@ where
     }
 }
 
+#[derive(Debug, PartialEq)]
+pub enum ActivePath {
+    Home,
+}
+
 pub fn router() -> Router<AppState> {
     Router::new()
     .merge(index::router())
