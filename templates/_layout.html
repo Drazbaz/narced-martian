@@ -36,7 +36,12 @@
                 </a>
             </li>
             <li class="side-nav-item">
-                <a class="side-nav-link" href="/">About</a>
+                <a 
+                    class="side-nav-link" href="/about"
+                    {% if current_path == ActivePath::About %} aria-current="page" {% endif %}
+                >
+                    About
+                </a>
             </li>
             <li class="side-nav-item">
                 <a class="side-nav-link" href="/">Now</a>

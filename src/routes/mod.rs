@@ -3,6 +3,7 @@ use axum::{Router, http::StatusCode, response::{Html, IntoResponse, Response}};
 
 use crate::state::AppState;
 
+pub mod about;
 pub mod blog;
 pub mod index;
 pub mod healthcheck;
@@ -24,6 +25,7 @@ where
 #[derive(Debug, PartialEq)]
 pub enum ActivePath {
     Home,
+    About,
 }
 
 pub fn router() -> Router<AppState> {
@@ -31,4 +33,5 @@ pub fn router() -> Router<AppState> {
     .merge(index::router())
     .merge(healthcheck::router())
     .merge(blog::router())
+    .merge(about::router())
 }
