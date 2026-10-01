@@ -19,6 +19,10 @@
     </section>
 
     <section class="post-items">
+        <hgroup class="page-heading-group">
+            <p>Latest transmissions</p>
+            <h1>Field notes</h1>
+        </hgroup>
         {% for post in posts %}
             <article class="post-item">
                 <section class="avatar">
@@ -29,8 +33,8 @@
                         <p>The Narced Martian</p>
                         <time class="muted" datetime="{{post.published}}">{{post.published}}</time>
                         <section class="text-preview">
-                            <strong>{{post.title}}</strong>
-                            <p>{{post.excerpt}}</p>
+                            <h2>{{post.title}}</h2>
+                            <p class="leading">{{post.excerpt}}</p>
                         </section>
                     </a>
                     <section class="post-tags">

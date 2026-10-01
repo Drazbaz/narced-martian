@@ -6,13 +6,11 @@
 
 {%- block content -%}
     <article class="post">
-        <h1 class="muted">{{post.title}}</h1>
-        <p class="muted">{{post.excerpt}}</p>
-        <hr class="rule">
-        <section class="author-info muted">
-            <p>The Narced Martian</p>
-            <time class="muted" datetime="{{post.published}}">{{post.published}}</time>
-        </section>
+        <hgroup class="page-heading-group">
+            <p>Transmission {{post.index}}</p>
+            <h1>{{post.title}}</h1>
+            <p class="leading">{{post.excerpt}}</p>
+        </hgroup>
         <section class="post-body">
             {{post.html|safe}}
         </section>

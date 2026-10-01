@@ -1,8 +1,9 @@
 ---
+index: 1
 title: Hello World
 slug: hello-world
 excerpt: Narced Martian is now online.
-published: 2026-09-03
+published: 03 September 2026
 tags:
   - site
   - rust

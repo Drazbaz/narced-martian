@@ -1,10 +1,12 @@
 :root {
-    --aside-background: #19191a;
-    --background: #262628;
+    --aside-background: #171718;
+    --background: #202022;
     --border: #303336;
     --text: #e5e7eb;
     --muted: #8892a0;
-    --accent: #592020;
+    --leading: #b7bdc6;
+    --accent: #6d2426;
+    --light-accent: #b71c1c;
 
     --gap: .750rem;
     --radius: .375rem;
@@ -37,6 +39,7 @@ body {
 
 aside {
     background-color: var(--aside-background);
+    border-right: solid 1px var(--border);
     max-width: 16rem;
     padding: var(--gap);
 
@@ -50,17 +53,43 @@ main {
     flex: 1 1 0%;
 }
 
+h1 {
+    font-size: 3em;
+}
+
+h2 {
+    font-size: 2em;
+    font-family: 'Times New Roman', Times, serif;
+}
+
 h1, h2 {
-    font-weight: lighter;
+    font-weight: 500;
+}
+
+hgroup {
+    padding: 2rem;
+    border-bottom: solid 1px var(--border);
+
+    p:not(.leading) {
+        color: var(--light-accent);
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        font-size: smaller;
+        margin-left: 1rem;
+    }
 }
 
 .muted {
     color: var(--muted);
 }
 
-.rule {
-    border-bottom: solid 1px var(--border);
-    margin-block: var(--gap);
+.leading {
+    color: var(--leading);
+}
+
+.d-inline {
+    display: inline;
+    margin-right: var(--gap);
 }
 
 .avatar {
@@ -82,7 +111,7 @@ h1, h2 {
         display: block;
         padding: var(--gap);
         border-radius: var(--radius);
-        color: var(--muted);
+        color: var(--leading);
         text-decoration: none;
 
         &:not([aria-current="page"]):hover {
@@ -123,7 +152,7 @@ h1, h2 {
 }
 
 .post-items {
-    padding: var(--gap);
+    padding: 2rem;
 }
 
 .post-item {
@@ -138,47 +167,47 @@ h1, h2 {
         .post-preview {
             text-decoration: none;
             color: var(--text);
-    
-            .text-preview {
+
+            .text-preview  {
                 margin-top: var(--gap);
-                font-size: larger;
-                font-weight: lighter;
             }
-        }
 
-        .post-tags {
-            display: flex;
-            gap: var(--gap);
-            margin-top: var(--gap);
-
-            .post-tag {
-                background-color: var(--border);
-                border-radius: var(--radius);
-                padding: 0 var(--gap);
+            &:hover h2 {
+                color: var(--accent);
             }
         }
     }
 }
+
+.post-tags {
+    display: flex;
+    gap: var(--gap);
+    margin-top: var(--gap);
+
+    .post-tag {
+        background-color: var(--border);
+        border-radius: var(--radius);
+        padding: 0 var(--gap);
+    }
+}
+
 
 .post-item + .post-item {
     border-top: solid 1px var(--border);
 }
 
 .post {
-    padding: var(--gap);
+    padding: 2rem;
     display: flex;
     flex-direction: column;
 
-    .author-info {
-        display: flex;
-        gap: var(--gap);
-    }
-
     .post-body {
+        padding: 2rem;
         font-size: larger;
         font-weight: lighter;
         * {
             margin-bottom: var(--gap);
         };
+        border-bottom: solid 1px var(--border);
     }
 }

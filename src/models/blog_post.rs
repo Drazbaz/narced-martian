@@ -1,12 +1,12 @@
-use chrono::NaiveDate;
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize, Clone)]
 pub struct BlogPost {
+    pub index: u8,
     pub title: String,
     pub slug: String,
     pub excerpt: String,
-    pub published: NaiveDate,
+    pub published: String,
     pub tags: Vec<String>,
     pub html: String,
 }

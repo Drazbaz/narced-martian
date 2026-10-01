@@ -20,6 +20,7 @@ pub fn load_posts() -> Result<Vec<BlogPost>, Box<dyn std::error::Error>> {
             .ok_or("Missing frontmatter")?
             .deserialize()?;
         let post = BlogPost {
+            index: frontmatter.index,
             title: frontmatter.title,
             slug: frontmatter.slug,
             excerpt: frontmatter.excerpt,
@@ -42,7 +43,7 @@ pub fn load_posts() -> Result<Vec<BlogPost>, Box<dyn std::error::Error>> {
     }
 
     posts.sort_by(|a, b| {
-        b.published.cmp(&a.published)
+        b.index.cmp(&a.index)
     });
 
     Ok(posts)

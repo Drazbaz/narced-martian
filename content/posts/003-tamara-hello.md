@@ -1,8 +1,9 @@
 ---
+index: 3
 title: Hello Tamara
 slug: hello-tamara
 excerpt: Hi Tamara, looook this is how I write a new blog post.
-published: 2026-09-07
+published: 10 September 2026
 tags:
   - heyy
   - tamara

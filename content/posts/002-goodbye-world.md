@@ -1,8 +1,9 @@
 ---
+index: 2
 title: Goodbye World
 slug: goodbye-world
 excerpt: Mars is far from Earth.
-published: 2026-09-04
+published: 04 September 2026
 tags:
   - site
   - rust
