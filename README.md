@@ -152,20 +152,6 @@ cargo build --release
 - Sitemap
 - SEO metadata
 
-### Version 2
-
-- Dive logs
-- Project pages
-- Strava integration
-- Ride summaries
-
-### Version 3
-
-- Search
-- Related articles
-- Tags
-- Reading time
-
 ---
 
 ## Philosophy

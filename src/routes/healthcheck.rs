@@ -1,9 +1,9 @@
-use axum::{Router, http::StatusCode, routing::get};
+use axum::{Router, http::{StatusCode, header::CACHE_CONTROL}, routing::get};
 
 use crate::state::AppState;
 
-async fn healthcheck_handler() -> StatusCode {
-    StatusCode::OK
+async fn healthcheck_handler() -> ([(axum::http::HeaderName, &'static str); 1], StatusCode) {
+    ([(CACHE_CONTROL, "no-store")], StatusCode::OK)
 }
 
 pub fn router() -> Router<AppState> {

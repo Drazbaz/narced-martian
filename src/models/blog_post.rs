@@ -7,6 +7,7 @@ pub struct BlogPost {
     pub slug: String,
     pub excerpt: String,
     pub published: String,
+    pub published_iso: Option<String>,
     pub tags: Vec<String>,
     pub html: String,
     pub reading_minutes: u32,

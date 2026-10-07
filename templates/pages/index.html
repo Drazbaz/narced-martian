@@ -1,18 +1,20 @@
 {% extends "_layout.html" %}
 
-{%- block title -%}
-    Home
-{%- endblock -%}
-
 {%- block content -%}
     <div class="hero">
-        <img src="/static/images/hero.webp" alt="" class="hero-image">
+        <img
+            src="/static/images/hero-1280.webp"
+            srcset="/static/images/hero-768.webp 768w, /static/images/hero-1280.webp 1280w"
+            sizes="100vw"
+            width="1280" height="853"
+            alt="" class="hero-image" fetchpriority="high" decoding="async"
+        >
         <div class="hero-profile">
             <div class="hero-profile-text">
                 <p>The Narced Martian</p>
                 <p>A good martian is a friend of all living things</p>
             </div>
-            <img src="/static/images/avatar.webp" alt="" class="avatar">
+            <img src="/static/images/avatar-small.webp" width="96" height="144" alt="" class="avatar">
         </div>
     </div>
 
@@ -23,10 +25,14 @@
         </hgroup>
         {% for post in posts %}
             <article class="post-card">
-                <img src="/static/images/avatar.webp" alt="" class="avatar">
+                <img src="/static/images/avatar-small.webp" width="96" height="144" alt="" class="avatar" loading="lazy" decoding="async">
                 <div class="post-card-body">
                     <p>The Narced Martian</p>
-                    <p class="muted">{{post.published}}</p>
+                    {% if let Some(iso) = post.published_iso %}
+                        <time class="muted" datetime="{{iso}}">{{post.published}}</time>
+                    {% else %}
+                        <p class="muted">{{post.published}}</p>
+                    {% endif %}
                     <h2><a href="/blog/{{post.slug}}" class="post-card-link">{{post.title}}</a></h2>
                     <p class="lede">{{post.excerpt}}</p>
                     <div class="post-tags">

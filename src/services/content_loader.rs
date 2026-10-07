@@ -1,4 +1,5 @@
 use std::{collections::HashSet, fs};
+use chrono::NaiveDate;
 use gray_matter::{Matter, ParsedEntity, engine::YAML};
 
 use crate::{models::{blog_post::BlogPost, frontmatter::FrontMatter}, services::markdown::render_markdown};
@@ -30,6 +31,9 @@ pub fn load_posts() -> Result<Vec<BlogPost>, Box<dyn std::error::Error>> {
             title: frontmatter.title,
             slug: frontmatter.slug,
             excerpt: frontmatter.excerpt,
+            published_iso: NaiveDate::parse_from_str(&frontmatter.published, "%d %B %Y")
+                .ok()
+                .map(|date| date.format("%Y-%m-%d").to_string()),
             published: frontmatter.published,
             tags: frontmatter.tags,
             html: render_markdown(&parsed.content),

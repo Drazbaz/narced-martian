@@ -1,9 +1,5 @@
 {% extends "_layout.html" %}
 
-{%- block title -%}
-    {{post.title}}
-{%- endblock -%}
-
 {%- block content -%}
     <article class="page">
         <header class="post-header">
@@ -15,7 +11,13 @@
             </hgroup>
             <div class="post-meta">
                 <p class="muted">
-                    By The Narced Martian &middot; {{post.published}} &middot; {{post.reading_minutes}} min read
+                    By The Narced Martian &middot;
+                    {% if let Some(iso) = post.published_iso %}
+                        <time datetime="{{iso}}">{{post.published}}</time>
+                    {% else %}
+                        {{post.published}}
+                    {% endif %}
+                    &middot; {{post.reading_minutes}} min read
                 </p>
                 <div class="post-tags">
                     {% for tag in post.tags %}
