@@ -9,4 +9,5 @@ pub struct BlogPost {
     pub published: String,
     pub tags: Vec<String>,
     pub html: String,
+    pub reading_minutes: u32,
 }

@@ -14,7 +14,8 @@
         content="Field notes from a marine biologist, scuba diver and software developer."
     >
     <meta property="og:type" content="website">
-    <link rel="shortcut icon" href="/static/images/favicon.ico" type="image/x-icon">
+    <meta name="color-scheme" content="dark">
+    <link rel="icon" href="/static/images/favicon.ico" sizes="any">
     <link rel="stylesheet" href="/static/css/styles.css">
     <!--Google Fonts-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,36 +23,43 @@
     <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <aside>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
         <a href="/">
-            <img src="../static/images/logo.webp" alt="logo" class="logo">
+            <img src="/static/images/logo.webp" alt="Narced Martian, home" class="logo">
         </a>
-        <ul class="side-nav">
-            <li class="side-nav-item">
-                <a
-                    class="side-nav-link" href="/"
-                    {% if current_path == ActivePath::Home %} aria-current="page" {% endif %}
-                >
-                    Home
-                </a>
-            </li>
-            <li class="side-nav-item">
-                <a 
-                    class="side-nav-link" href="/about"
-                    {% if current_path == ActivePath::About %} aria-current="page" {% endif %}
-                >
-                    About
-                </a>
-            </li>
-            <li class="side-nav-item">
-                <a class="side-nav-link" href="/">Now</a>
-            </li>
-            <li class="side-nav-item">
-                <a class="side-nav-link" href="/">Sitemap</a>
-            </li>
-        </ul>
-    </aside>
-    <main>
+        <button class="menu-button" type="button" popovertarget="site-menu">Menu</button>
+        <div id="site-menu" class="site-menu" popover>
+            <button class="menu-close" type="button" popovertarget="site-menu" popovertargetaction="hide">Close menu</button>
+            <nav aria-label="Primary">
+                <ul class="side-nav">
+                    <li class="side-nav-item">
+                        <a
+                            class="side-nav-link" href="/"
+                            {% if current_path == ActivePath::Home %} aria-current="page" {% endif %}
+                        >
+                            Home
+                        </a>
+                    </li>
+                    <li class="side-nav-item">
+                        <a 
+                            class="side-nav-link" href="/about"
+                            {% if current_path == ActivePath::About %} aria-current="page" {% endif %}
+                        >
+                            About
+                        </a>
+                    </li>
+                    <li class="side-nav-item">
+                        <a class="side-nav-link" href="/">Now</a>
+                    </li>
+                    <li class="side-nav-item">
+                        <a class="side-nav-link" href="/">Sitemap</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="main" tabindex="-1">
         {%~ block content %}{% endblock ~%}
     </main>
 </body>

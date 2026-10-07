@@ -3,6 +3,12 @@ use gray_matter::{Matter, ParsedEntity, engine::YAML};
 
 use crate::{models::{blog_post::BlogPost, frontmatter::FrontMatter}, services::markdown::render_markdown};
 
+fn reading_minutes(markdown: &str) -> u32 {
+    const WORDS_PER_MINUTE: usize = 200;
+    let words = markdown.split_whitespace().count();
+    words.div_ceil(WORDS_PER_MINUTE).max(1) as u32
+}
+
 pub fn load_posts() -> Result<Vec<BlogPost>, Box<dyn std::error::Error>> {
     let matter = Matter::<YAML>::new();
     let mut posts = Vec::new();
@@ -27,6 +33,7 @@ pub fn load_posts() -> Result<Vec<BlogPost>, Box<dyn std::error::Error>> {
             published: frontmatter.published,
             tags: frontmatter.tags,
             html: render_markdown(&parsed.content),
+            reading_minutes: reading_minutes(&parsed.content),
         };
 
         posts.push(post);

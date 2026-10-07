@@ -6,13 +6,40 @@
 
 {%- block content -%}
     <article class="post">
-        <hgroup class="page-heading-group">
-            <p>Transmission {{post.index}}</p>
-            <h1>{{post.title}}</h1>
-            <p class="leading">{{post.excerpt}}</p>
-        </hgroup>
-        <section class="post-body">
+        <header class="post-header">
+            <a class="back-link" href="/">&larr; All field notes</a>
+            <hgroup class="page-heading-group">
+                <p>Transmission {{post.index}}</p>
+                <h1>{{post.title}}</h1>
+                <p class="leading">{{post.excerpt}}</p>
+            </hgroup>
+            <div class="post-meta">
+                <p class="muted">
+                    By The Narced Martian &middot; {{post.published}} &middot; {{post.reading_minutes}} min read
+                </p>
+                <div class="post-tags">
+                    {% for tag in post.tags %}
+                        <span class="post-tag">{{tag}}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </header>
+        <div class="post-body">
             {{post.html|safe}}
-        </section>
+        </div>
     </article>
+    <nav class="post-nav" aria-label="More posts">
+        {% if let Some(newer) = newer %}
+            <a class="post-nav-link" href="/blog/{{newer.slug}}" rel="next">
+                <span class="muted">Newer</span>
+                <span>{{newer.title}}</span>
+            </a>
+        {% endif %}
+        {% if let Some(older) = older %}
+            <a class="post-nav-link post-nav-older" href="/blog/{{older.slug}}" rel="prev">
+                <span class="muted">Older</span>
+                <span>{{older.title}}</span>
+            </a>
+        {% endif %}
+    </nav>
 {%- endblock -%}
