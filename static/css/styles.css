@@ -125,13 +125,45 @@ img {
     }
 }
 
-main {
-    background-color: var(--background);
+.site-content {
     flex: 1 1 0%;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    background-color: var(--background);
+    flex: 1 1 auto;
 
     &:focus {
         outline: none;
+    }
+}
+
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--page-padding);
+    padding: var(--page-padding);
+    border-top: solid 1px var(--border);
+    background-color: var(--surface);
+
+    .social-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--gap) 1.5rem;
+        list-style: none;
+        padding: 0;
+    }
+
+    a {
+        color: var(--lede);
+
+        &:hover {
+            color: var(--text);
+        }
     }
 }
 

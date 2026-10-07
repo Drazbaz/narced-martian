@@ -61,8 +61,23 @@
             </nav>
         </div>
     </header>
-    <main id="main" tabindex="-1">
-        {%~ block content %}{% endblock ~%}
-    </main>
+    <div class="site-content">
+        <main id="main" tabindex="-1">
+            {%~ block content %}{% endblock ~%}
+        </main>
+        <footer class="site-footer">
+            <div class="site-footer-about">
+                <p>&copy; Narced Martian</p>
+                <p class="muted">Field notes from beneath the sea and beyond the atmosphere.</p>
+            </div>
+            <nav aria-label="Social">
+                <ul class="social-links">
+                    <!-- TODO: replace the placeholder URLs with the real profiles -->
+                    <li><a href="https://github.com/your-username" rel="me noopener">GitHub</a></li>
+                    <li><a href="https://www.linkedin.com/in/your-username" rel="me noopener">LinkedIn</a></li>
+                </ul>
+            </nav>
+        </footer>
+    </div>
 </body>
 </html>
