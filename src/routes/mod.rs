@@ -7,6 +7,7 @@ pub mod about;
 pub mod blog;
 pub mod index;
 pub mod healthcheck;
+pub mod sitemap;
 
 pub struct HtmlTemplate<T>(pub T);
 
@@ -26,6 +27,7 @@ where
 pub enum ActivePath {
     Home,
     About,
+    Sitemap,
 }
 
 pub fn router() -> Router<AppState> {
@@ -34,4 +36,5 @@ pub fn router() -> Router<AppState> {
     .merge(healthcheck::router())
     .merge(blog::router())
     .merge(about::router())
+    .merge(sitemap::router())
 }

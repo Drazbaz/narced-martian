@@ -1,14 +1,14 @@
 {% extends "_layout.html" %}
 
 {%- block title -%}
-    Index
+    Home
 {%- endblock -%}
 
 {%- block content -%}
     <div class="hero">
         <img src="/static/images/hero.webp" alt="" class="hero-image">
         <div class="hero-profile">
-            <div class="profile-text">
+            <div class="hero-profile-text">
                 <p>The Narced Martian</p>
                 <p>A good martian is a friend of all living things</p>
             </div>
@@ -16,29 +16,27 @@
         </div>
     </div>
 
-    <section class="post-items" aria-labelledby="latest-heading">
-        <hgroup class="page-heading-group">
-            <p>Latest transmissions</p>
+    <section class="page" aria-labelledby="latest-heading">
+        <hgroup class="page-heading">
+            <p class="eyebrow">Latest transmissions</p>
             <h1 id="latest-heading">Field notes</h1>
         </hgroup>
-        <div class="post-list">
-            {% for post in posts %}
-                <article class="post-item">
-                    <img src="/static/images/avatar.webp" alt="" class="avatar">
-                    <div class="post-info">
-                        <p>The Narced Martian</p>
-                        <p class="muted">{{post.published}}</p>
-                        <h2><a href="/blog/{{post.slug}}" class="post-link">{{post.title}}</a></h2>
-                        <p class="leading">{{post.excerpt}}</p>
-                        <div class="post-tags">
-                            {% for tag in post.tags %}
-                                <span class="post-tag">{{tag}}</span>
-                            {% endfor %}
-                        </div>
+        {% for post in posts %}
+            <article class="post-card">
+                <img src="/static/images/avatar.webp" alt="" class="avatar">
+                <div class="post-card-body">
+                    <p>The Narced Martian</p>
+                    <p class="muted">{{post.published}}</p>
+                    <h2><a href="/blog/{{post.slug}}" class="post-card-link">{{post.title}}</a></h2>
+                    <p class="lede">{{post.excerpt}}</p>
+                    <div class="post-tags">
+                        {% for tag in post.tags %}
+                            <span class="post-tag">{{tag}}</span>
+                        {% endfor %}
                     </div>
-                </article>
-            {% endfor %}
-        </div>
+                </div>
+            </article>
+        {% endfor %}
     </section>
 
 {%- endblock -%}

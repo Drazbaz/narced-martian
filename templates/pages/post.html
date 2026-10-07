@@ -5,13 +5,13 @@
 {%- endblock -%}
 
 {%- block content -%}
-    <article class="post">
+    <article class="page">
         <header class="post-header">
             <a class="back-link" href="/">&larr; All field notes</a>
-            <hgroup class="page-heading-group">
-                <p>Transmission {{post.index}}</p>
+            <hgroup class="page-heading">
+                <p class="eyebrow">Transmission {{post.index}}</p>
                 <h1>{{post.title}}</h1>
-                <p class="leading">{{post.excerpt}}</p>
+                <p class="lede">{{post.excerpt}}</p>
             </hgroup>
             <div class="post-meta">
                 <p class="muted">
@@ -24,7 +24,7 @@
                 </div>
             </div>
         </header>
-        <div class="post-body">
+        <div class="post-body prose">
             {{post.html|safe}}
         </div>
     </article>
@@ -36,7 +36,7 @@
             </a>
         {% endif %}
         {% if let Some(older) = older %}
-            <a class="post-nav-link post-nav-older" href="/blog/{{older.slug}}" rel="prev">
+            <a class="post-nav-link post-nav-link-older" href="/blog/{{older.slug}}" rel="prev">
                 <span class="muted">Older</span>
                 <span>{{older.title}}</span>
             </a>

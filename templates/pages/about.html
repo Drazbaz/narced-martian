@@ -5,5 +5,91 @@
 {%- endblock -%}
 
 {%- block content -%}
-    <h1>About</h1>
+    <div class="page">
+        <hgroup class="page-heading">
+            <p class="eyebrow">Mission briefing</p>
+            <h1>About</h1>
+            <p class="lede">Field notes from beneath the sea and beyond the atmosphere.</p>
+        </hgroup>
+
+        <section class="page-section intro-section" aria-labelledby="short-version">
+            <img src="/static/images/avatar.webp" alt="Portrait of the Narced Martian, a Martian in a diving mask" class="intro-portrait">
+            <div class="prose">
+                <h2 id="short-version">The short version</h2>
+                <p>
+                    I'm a marine biologist at heart who ended up in software engineering. I hold a First-Class
+                    Honours degree in Marine Biology with Biodiversity and Conservation, where I specialised in
+                    cephalopod behaviour.
+                </p>
+                <p>
+                    These days I work in software quality and engineering, with a particular interest in
+                    automated testing, resilient systems, and understanding how software behaves in the real
+                    world.
+                </p>
+                <p>
+                    Outside of work and research I scuba-dive, tinker on my BMW Z4, cycle, and spend time with
+                    friends and family. This site is where some of that is shared.
+                </p>
+            </div>
+        </section>
+
+        <section class="page-section prose" aria-labelledby="the-name">
+            <h2 id="the-name">Why &ldquo;Narced Martian&rdquo;?</h2>
+            <p>
+                <strong>Nitrogen narcosis</strong> is the altered, slightly giddy state divers can experience at
+                depth. Divers call it being &ldquo;narced&rdquo;. Judgement blurs, everything feels a little
+                surreal, and you can find yourself quite certain you're not from around here.
+            </p>
+            <p>
+                The Martian part is what happens next: looking up from the ocean and deciding there's more to
+                explore beyond the atmosphere as well. The motto is on the home page, and I mean it:
+                <em>a good martian is a friend of all living things.</em>
+            </p>
+            <p>
+                The motto is adapted from a quote often attributed to Gandhi:
+                <em>&ldquo;A good man is a friend of all living things.&rdquo;</em>
+            </p>
+            <p class="callout">
+                <strong>Depth note:</strong> narcosis is usually noticeable from around 30 metres and fades quickly
+                on the way back up. The ideas that come with it are best checked on the surface.
+            </p>
+        </section>
+
+        <section class="page-section prose" aria-labelledby="what-youll-find">
+            <h2 id="what-youll-find">What you'll find here</h2>
+            <p>The subjects change, but they usually fall into one of a few categories:</p>
+            <ul>
+                <li><strong>Exploring software</strong> through testing, automation, development, and experimentation.</li>
+                <li><strong>Exploring the ocean</strong> through diving, marine science, and conservation.</li>
+                <li><strong>Exploring movement</strong> through cycling, training, and adventure.</li>
+                <li><strong>Exploring ideas</strong> through side projects, writing, and learning new things.</li>
+            </ul>
+        </section>
+
+        <section class="page-section prose" aria-labelledby="diving-habits">
+            <h2 id="diving-habits">Diving habits worth stealing for software</h2>
+            <p>Diving and engineering have more in common than you'd expect.</p>
+            <ul>
+                <li><strong>Plan the dive, dive the plan.</strong> Decide what you're doing before you're committed to it.</li>
+                <li><strong>Check your kit before you descend.</strong> A failing test on the surface is far cheaper than one at depth.</li>
+                <li><strong>Never dive alone.</strong> A second pair of eyes on the work catches what you can't see.</li>
+                <li><strong>Ascend slowly.</strong> Ship in small steps and let things settle.</li>
+            </ul>
+        </section>
+
+        <section class="page-section prose" aria-labelledby="about-the-site">
+            <h2 id="about-the-site">About this site</h2>
+            <p>
+                It's deliberately simple. Pages are rendered on the server with Rust, Axum and Askama, and every
+                post is a Markdown file that lives in the same repository as the code. There's no CMS and no
+                database, and nothing here needs JavaScript to read.
+            </p>
+            <p>
+                Publishing is: write a file, commit, push, deploy. Content should outlive frameworks.
+            </p>
+            <p>
+                Ready to dive in? Start with the <a href="/">latest field notes</a>.
+            </p>
+        </section>
+    </div>
 {%- endblock -%}

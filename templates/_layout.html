@@ -26,34 +26,36 @@
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
         <a href="/">
-            <img src="/static/images/logo.webp" alt="Narced Martian, home" class="logo">
+            <img src="/static/images/logo.webp" alt="Narced Martian, home" class="site-logo">
         </a>
         <button class="menu-button" type="button" popovertarget="site-menu">Menu</button>
         <div id="site-menu" class="site-menu" popover>
             <button class="menu-close" type="button" popovertarget="site-menu" popovertargetaction="hide">Close menu</button>
             <nav aria-label="Primary">
-                <ul class="side-nav">
-                    <li class="side-nav-item">
+                <ul class="site-nav">
+                    <li class="site-nav-item">
                         <a
-                            class="side-nav-link" href="/"
+                            class="site-nav-link" href="/"
                             {% if current_path == ActivePath::Home %} aria-current="page" {% endif %}
                         >
                             Home
                         </a>
                     </li>
-                    <li class="side-nav-item">
-                        <a 
-                            class="side-nav-link" href="/about"
+                    <li class="site-nav-item">
+                        <a
+                            class="site-nav-link" href="/about"
                             {% if current_path == ActivePath::About %} aria-current="page" {% endif %}
                         >
                             About
                         </a>
                     </li>
-                    <li class="side-nav-item">
-                        <a class="side-nav-link" href="/">Now</a>
-                    </li>
-                    <li class="side-nav-item">
-                        <a class="side-nav-link" href="/">Sitemap</a>
+                    <li class="site-nav-item">
+                        <a
+                            class="site-nav-link" href="/sitemap"
+                            {% if current_path == ActivePath::Sitemap %} aria-current="page" {% endif %}
+                        >
+                            Sitemap
+                        </a>
                     </li>
                 </ul>
             </nav>

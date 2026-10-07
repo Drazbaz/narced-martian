@@ -1,0 +1,35 @@
+{% extends "_layout.html" %}
+
+{%- block title -%}
+    Sitemap
+{%- endblock -%}
+
+{%- block content -%}
+    <div class="page">
+        <hgroup class="page-heading">
+            <p class="eyebrow">Navigation chart</p>
+            <h1>Sitemap</h1>
+            <p class="lede">Every page on the site, in one place.</p>
+        </hgroup>
+
+        <section class="page-section prose" aria-labelledby="sitemap-pages">
+            <h2 id="sitemap-pages">Pages</h2>
+            <div class="sitemap-links">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/sitemap">Sitemap</a>
+            </div>
+        </section>
+
+        <section class="page-section prose" aria-labelledby="sitemap-posts">
+            <h2 id="sitemap-posts">Field notes</h2>
+            <div class="sitemap-links">
+                {% for post in posts %}
+                    <a href="/blog/{{post.slug}}">
+                        {{post.title}} <span class="muted">&middot; {{post.published}}</span>
+                    </a>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+{%- endblock -%}

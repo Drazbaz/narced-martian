@@ -149,7 +149,6 @@ cargo build --release
 - Blog listing
 - Blog posts
 - About page
-- Now page
 - Sitemap
 - SEO metadata
 
