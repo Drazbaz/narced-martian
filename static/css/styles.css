@@ -257,6 +257,12 @@ h1, h2, h3 {
         overflow-x: auto;
     }
 
+    img {
+        width: min(100%, 36rem);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+    }
+
     table {
         border-collapse: collapse;
         display: block;
