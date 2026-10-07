@@ -102,7 +102,9 @@ img {
 }
 
 .site-logo {
-    width: 200px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: xx-large;
 }
 
 .menu-button,
@@ -525,10 +527,6 @@ h1, h2, h3 {
         justify-content: space-between;
         border-right: 0;
         border-bottom: solid 1px var(--border);
-    }
-
-    .site-logo {
-        width: 140px;
     }
 
     .site-menu {

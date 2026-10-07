@@ -41,7 +41,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             DefaultPredicate::new().and(NotForContentType::const_new("font/")),
         ))
         .with_state(state);
-    let listener = TcpListener::bind("0.0.0.0:3000").await?;
+    let port = std::env::var("PORT").unwrap_or_else(|_| "3000".to_string());
+    let listener = TcpListener::bind(format!("0.0.0.0:{}", port)).await?;
     axum::serve(listener, routes).await?;
     Ok(())
 }
