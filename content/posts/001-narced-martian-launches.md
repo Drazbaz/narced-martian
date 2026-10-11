@@ -3,7 +3,7 @@ index: 1
 title: Narced Martian Launches
 slug: narced-martian-launches
 excerpt: After far too much tinkering, Narced Martian is finally online.
-published: 07 October 2026
+published: 11 October 2026
 tags:
 - site
 - launch
@@ -12,7 +12,7 @@ tags:
 
 ## Narced Martian Launches
 
-After far too much tinkering, Narced Martian is finally online.
+After far too much tinkering, Narced Martian, one of many projects I've started, is finally online
 
 ![The Narced Martian, a green-skinned Martian in a respirator mask, typing on a laptop in a dark server room while a screen behind shows a successful deployment: build, deploy, live](/static/images/posts/001-narced-martian-launches/lift-off.webp)
 
