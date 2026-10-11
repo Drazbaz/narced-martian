@@ -32,9 +32,17 @@
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
         <a href="/" class="site-logo">Narced Martian</a>
-        <button class="menu-button" type="button" popovertarget="site-menu">Menu</button>
+        <button class="menu-button" type="button" popovertarget="site-menu" aria-label="Open menu">
+            <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+        </button>
         <div id="site-menu" class="site-menu" popover>
-            <button class="menu-close" type="button" popovertarget="site-menu" popovertargetaction="hide">Close menu</button>
+            <button class="menu-close" type="button" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close menu">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M5 5l14 14M19 5L5 19" />
+                </svg>
+            </button>
             <nav aria-label="Primary">
                 <ul class="site-nav">
                     <li class="site-nav-item">

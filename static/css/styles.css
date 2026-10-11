@@ -116,10 +116,20 @@ img {
     color: var(--text);
     font: inherit;
     cursor: pointer;
+    line-height: 0;
 
     &:hover {
         background-color: var(--background);
     }
+}
+
+.menu-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
 }
 
 /* Desktop: the menu is an ordinary part of the sidebar */
