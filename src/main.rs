@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use axum::{Router, http::{HeaderName, HeaderValue, header::{CACHE_CONTROL, CONTENT_SECURITY_POLICY, REFERRER_POLICY, STRICT_TRANSPORT_SECURITY, X_FRAME_OPTIONS}}};
+use axum::{Router, http::{HeaderName, HeaderValue, header::{CACHE_CONTROL, CONTENT_SECURITY_POLICY, REFERRER_POLICY, STRICT_TRANSPORT_SECURITY, X_CONTENT_TYPE_OPTIONS, X_FRAME_OPTIONS}}};
 use tokio::net::TcpListener;
 use tower_http::{
     compression::{CompressionLayer, predicate::{DefaultPredicate, NotForContentType, Predicate}},
@@ -69,6 +69,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .layer(SetResponseHeaderLayer::if_not_present(
             HeaderName::from_static("permissions-policy"),
             HeaderValue::from_static(PERMISSIONS_POLICY),
+        ))
+        .layer(SetResponseHeaderLayer::if_not_present(
+            X_CONTENT_TYPE_OPTIONS,
+            HeaderValue::from_static("nosniff"),
         ))
         .with_state(state);
 
