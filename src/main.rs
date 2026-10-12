@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use axum::{Router, http::{HeaderValue, header::CACHE_CONTROL}};
+use axum::{Router, http::{HeaderName, HeaderValue, header::{CACHE_CONTROL, CONTENT_SECURITY_POLICY, REFERRER_POLICY, STRICT_TRANSPORT_SECURITY, X_FRAME_OPTIONS}}};
 use tokio::net::TcpListener;
 use tower_http::{
     compression::{CompressionLayer, predicate::{DefaultPredicate, NotForContentType, Predicate}},
@@ -15,10 +15,18 @@ mod routes;
 mod services;
 mod state;
 
+// The inline JSON-LD block is a non-executed data block, so script-src needs no 'unsafe-inline'.
+const CSP: &str = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; \
+object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
+
+const PERMISSIONS_POLICY: &str = "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()";
+
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    // Absolute base URL used for canonical links, social tags and the XML sitemap.
-    let site_url = std::env::var("SITE_URL").unwrap_or_else(|_| "http://localhost:3000".to_string());
+    dotenvy::dotenv().ok();
+    let port = std::env::var("PORT").unwrap_or_else(|_| "3000".to_string());
+    let site_url = std::env::var("SITE_URL").unwrap_or_else(|_| format!("http://localhost:{port}"));
+
     let state = AppState {
         posts: Arc::new(load_posts()?),
         site_url: site_url.trim_end_matches('/').into(),
@@ -28,11 +36,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         CACHE_CONTROL,
         HeaderValue::from_static("public, max-age=300"),
     ));
+
     let static_files = SetResponseHeader::overriding(
         ServeDir::new("static"),
         CACHE_CONTROL,
         HeaderValue::from_static("public, max-age=86400, stale-while-revalidate=604800"),
     );
+
     let routes = Router::new()
         .merge(pages)
         .nest_service("/static", static_files)
@@ -40,8 +50,28 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .layer(CompressionLayer::new().compress_when(
             DefaultPredicate::new().and(NotForContentType::const_new("font/")),
         ))
+        .layer(SetResponseHeaderLayer::if_not_present(
+            STRICT_TRANSPORT_SECURITY,
+            HeaderValue::from_static("max-age=31536000; includeSubDomains"),
+        ))
+        .layer(SetResponseHeaderLayer::if_not_present(
+            CONTENT_SECURITY_POLICY,
+            HeaderValue::from_static(CSP),
+        ))
+        .layer(SetResponseHeaderLayer::if_not_present(
+            X_FRAME_OPTIONS,
+            HeaderValue::from_static("SAMEORIGIN"),
+        ))
+        .layer(SetResponseHeaderLayer::if_not_present(
+            REFERRER_POLICY,
+            HeaderValue::from_static("strict-origin-when-cross-origin"),
+        ))
+        .layer(SetResponseHeaderLayer::if_not_present(
+            HeaderName::from_static("permissions-policy"),
+            HeaderValue::from_static(PERMISSIONS_POLICY),
+        ))
         .with_state(state);
-    let port = std::env::var("PORT").unwrap_or_else(|_| "3000".to_string());
+
     let listener = TcpListener::bind(format!("0.0.0.0:{}", port)).await?;
     axum::serve(listener, routes).await?;
     Ok(())
