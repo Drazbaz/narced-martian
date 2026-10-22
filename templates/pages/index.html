@@ -14,7 +14,7 @@
                 <p>The Narced Martian</p>
                 <p>A good martian is a friend of all living things</p>
             </div>
-            <img src="/static/images/avatar-small.webp" width="96" height="144" alt="" class="avatar">
+            <img src="/static/images/avatar-small.webp" alt="" class="avatar">
         </div>
     </div>
 
@@ -25,7 +25,7 @@
         </hgroup>
         {% for post in posts %}
             <article class="post-card">
-                <img src="/static/images/avatar-small.webp" width="96" height="144" alt="" class="avatar" loading="lazy" decoding="async">
+                <img src="/static/images/avatar-small.webp" alt="" class="avatar" loading="lazy" decoding="async">
                 <div class="post-card-body">
                     <p>The Narced Martian</p>
                     {% if let Some(iso) = post.published_iso %}
