@@ -234,8 +234,8 @@ h1, h2, h3 {
 
 .avatar {
     flex: none;
-    width: 96px;
-    height: 144px;
+    width: 32px;
+    height: 48px;
     border-radius: var(--radius);
 }
 
