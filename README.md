@@ -2,178 +2,67 @@
 
 > Field notes from beneath the sea and beyond the atmosphere.
 
-A personal website and blog built with Rust, Axum and Askama.
+A personal website and blog covering software development, systems testing, cycling, scuba diving, marine biology and personal projects. It's built with Rust, [Axum](https://github.com/tokio-rs/axum) and [Askama](https://github.com/askama-rs/askama).
 
-Narced Martian is a place for writing about software development, systems testing, cycling, scuba diving, marine biology and personal projects.
+## How it works
 
-The name comes from **nitrogen narcosis**, the altered state divers can experience at depth. The Martian part is simply the result of looking beyond the ocean and continuing to explore.
+The site is intentionally simple and content-focused:
 
----
+- **Markdown posts.** Each post is a Markdown file with YAML frontmatter, stored in the repository alongside the code.
+- **Server-side rendering.** Axum serves the pages and Askama renders them from compile-time checked templates.
+- **No CMS and no database.** Adding a post means adding a file.
+- **No JavaScript required.** Every page can be read without it.
 
-## About
+The goals are fast page loads, minimal dependencies and long-term maintainability.
 
-I hold a First-Class Honours degree in Marine Biology with Biodiversity and Conservation and currently work in software.
+## Getting started
 
-This website serves as my public corner of the internet for:
+### Prerequisites
 
-- Technical articles
-- Development projects
-- Cycling adventures
-- Scuba diving logs
-- Marine biology notes
-- General field notes and observations
+- [Rust](https://www.rust-lang.org/tools/install) (stable)
 
-The site is intentionally simple and content-focused.
+### Run locally
 
----
-
-## Technology Stack
-
-- Rust
-- Axum
-- Askama
-- Markdown
-- YAML Frontmatter
-- CSS
-
-No CMS.
-
-No database.
-
-Content is stored as Markdown files in the repository.
-
----
-
-## Project Goals
-
-- Fast page loads
-- Minimal dependencies
-- Server-side rendering
-- Content stored alongside source code
-- Simple deployment
-- RSS support
-- Long-term maintainability
-
----
-
-## Content Structure
-
-```text
-content/
-├── posts/
-├── dives/
-├── projects/
-└── pages/
-```
-
-### Blog Post Example
-
-```markdown
----
-title: Building a Better Strava Client
-slug: building-better-strava-client
-published: 2026-09-03
-summary: Why I started building UZAS.
-tags:
-  - rust
-  - cycling
----
-
-# Building a Better Strava Client
-
-Content goes here.
-```
-
----
-
-## Repository Structure
-
-```text
-src/
-├── main.rs
-├── state.rs
-│
-├── routes/
-│   ├── home.rs
-│   ├── blog.rs
-│   ├── pages.rs
-│   └── projects.rs
-│
-├── models/
-│   ├── blog_post.rs
-│   ├── page.rs
-│   └── dive.rs
-│
-├── services/
-│   ├── content_loader.rs
-│   ├── markdown.rs
-│   └── rss.rs
-│
-└── templates/
-    ├── index.rs
-    ├── post.rs
-    └── page.rs
-```
-
----
-
-## Running Locally
-
-```bash
+```sh
+git clone <repo-url>
+cd narced-martian
 cargo run
 ```
 
-The application starts an Axum web server and loads all content from disk during startup.
+Then open <http://localhost:3000>.
 
-By default:
+## Writing a post
+
+Create a new Markdown file in `content/posts/`:
+
+```markdown
+---
+title: "First night dive"
+date: 2026-12-06
+tags: [diving, marine-biology]
+summary: "Surfacing under a sky full of stars."
+---
+
+Your post content goes here.
+```
+
+Restart the server and the post appears on the site.
+
+## Project structure
 
 ```text
-http://localhost:3000
+.
+├── content/      # Markdown posts and pages
+├── src/          # Rust source (routes, rendering, content loading)
+├── static/       # CSS, images and other static assets
+└── templates/    # Askama HTML templates
 ```
 
----
+## Deployment
 
-## Build
-
-```bash
-cargo build --release
-```
-
----
-
-## Planned Features
-
-### Version 1
-
-- Homepage
-- Blog listing
-- Blog posts
-- About page
-- Sitemap
-- SEO metadata
-
----
-
-## Philosophy
-
-The website is intentionally Markdown-first.
-
-Publishing a new article should be as simple as:
-
-```text
-Create markdown file
-↓
-Commit
-↓
-Push
-↓
-Deploy
-```
-
-Content should outlive frameworks.
-
----
+Push to git. That's it.
 
 ## Licence
 
-MIT
+- **Code:** [MIT](LICENSE)
+- **Content** (posts, photos and other writing): © Narced Martian. All rights reserved.

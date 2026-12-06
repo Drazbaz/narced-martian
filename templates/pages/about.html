@@ -12,18 +12,20 @@
             <img src="/static/images/avatar-medium.webp" width="171" height="256" alt="Portrait of the Narced Martian, a Martian in a diving mask" class="intro-portrait" decoding="async">
             <div class="prose">
                 <h2 id="short-version">The short version</h2>
+                <p>Hi, my name is Dražen Gordon.</p>
                 <p>
-                    I'm a marine biologist at heart who ended up in software engineering. I hold a First-Class
-                    Honours degree in Marine Biology with Biodiversity and Conservation, where I specialised in
-                    cephalopod behaviour.
+                    I'm a marine biologist at heart who ended up in software engineering.
+                    I hold a First-Class Honours degree in Marine Biology with Biodiversity and Conservation,
+                    and during my studies I specialised in cephalopod biology, particularly behaviour.
                 </p>
                 <p>
                     These days I work in software quality and engineering, and am adept at
-                    automated software testing, and software testing in general. I deliver quality, functional systems.
+                    automated software testing, and software testing in general. I take pride in my work and 
+                    deliver quality, functional systems.
                 </p>
                 <p>
-                    Outside of work I scuba dive, tinker on my BMW Z4, cycle, and spend time with
-                    friends and family. This site is where some of that is shared.
+                    Outside of work I scuba dive, tinker on my BMW Z4, cycle, further develop my programming skills,
+                    and spend time with friends and family.
                 </p>
             </div>
         </section>
@@ -31,55 +33,48 @@
         <section class="page-section prose" aria-labelledby="the-name">
             <h2 id="the-name">Why &ldquo;Narced Martian&rdquo;?</h2>
             <p>
-                <strong>Nitrogen narcosis</strong> is the altered, slightly giddy state divers can experience at
-                depth. Divers call it being &ldquo;narced&rdquo;. Judgement blurs, everything feels a little
-                surreal, and you can find yourself quite certain you're not from around here.
+                To be honest, it's a fairly meaningless name. It isn't a nickname or anything like that; I just thought it
+                sounded cool. &ldquo;Narced&rdquo; comes from my background in scuba diving. It's short for a condition divers
+                can experience called <strong>nitrogen narcosis</strong>. I've never experienced it myself, but apparently it
+                makes you feel a little drunk, or a bit giddy.
             </p>
             <p>
-                The Martian part comes from night diving. You emerge from the water, surrounded by darkness, feeling 
-                like some strange creature returning from another world. When you look up you see stars carpeting the night sky, and 
-                it's hard not to wonder what's out there beyond our own small blue planet.
+                The &ldquo;Martian&rdquo; part comes from my fascination with the extraterrestrial, and with what exists beyond our atmosphere.
+                I will never forget the first time I surfaced after a night dive. Looking up, I saw a vast expanse of stars
+                carpeting the night sky. It was absolutely mesmerising.
+                It's also a nod to Marvin the Martian from <em>Looney Tunes</em>, a cartoon I watched fondly as a kid.
             </p>
             <p>
-                The motto is: <em>a good martian is a friend of all living things.</em>
-                An adaptation of a quote often attributed to Gandhi: <em>&ldquo;A good man is a friend of all living things.&rdquo;</em>
+                The motto is <em>&ldquo;A good Martian is a friend of all living things.&rdquo;</em>
+                It's an adaptation of a quote often attributed to Gandhi: <em>&ldquo;A good man is a friend of all living things.&rdquo;</em>
             </p>
             <p class="callout">
-                <strong>Depth note:</strong> narcosis is usually noticeable from around 30 metres and fades quickly by acending.
+                <strong>Depth note:</strong> narcosis usually becomes noticeable at around 30 metres and fades quickly as you ascend.
             </p>
-        </section>
-
-        <section class="page-section prose" aria-labelledby="what-youll-find">
-            <h2 id="what-youll-find">What you'll find here</h2>
-            <p>The subjects change, but they usually fall into one of a few categories:</p>
-            <ul>
-                <li><strong>Exploring software</strong> through testing, automation, development, and experimentation.</li>
-                <li><strong>Exploring the ocean</strong> through diving, marine science, and conservation.</li>
-                <li><strong>Exploring movement</strong> through cycling, training, and adventure.</li>
-                <li><strong>Exploring ideas</strong> through side projects, writing, and learning new things.</li>
-            </ul>
-        </section>
-
-        <section class="page-section prose" aria-labelledby="diving-habits">
-            <h2 id="diving-habits">Diving habits worth stealing for software</h2>
-            <p>Diving and engineering have more in common than you'd expect.</p>
-            <ul>
-                <li><strong>Plan the dive, dive the plan.</strong> Decide what you're doing before you're committed to it.</li>
-                <li><strong>Check your kit before you descend.</strong> A failing test on the surface is far cheaper than one at depth.</li>
-                <li><strong>Never dive alone.</strong> A second pair of eyes on the work catches what you can't see.</li>
-                <li><strong>Ascend slowly.</strong> Ship in small steps and let things settle.</li>
-            </ul>
         </section>
 
         <section class="page-section prose" aria-labelledby="about-the-site">
             <h2 id="about-the-site">About this site</h2>
             <p>
-                This site is intentionally simple. Posts are plain Markdown files stored alongside the code, with
-                pages rendered on the server and deployed as a single application. There's no CMS, no database, and
-                nothing here requires JavaScript to read.
+                This site is intentionally simple. I have a huge admiration for simple, performant code that doesn't do
+                more than it needs to. A personal website is mostly words on a page, so it shouldn't need a heavyweight
+                framework, megabytes of scripts, or a loading spinner before you can read a single sentence. I don't
+                need my site to be &ldquo;reactive&rdquo; or full of animations and other bloat; I'd rather it loaded
+                quickly and got out of the way.
             </p>
             <p>
-                Publishing is currently: write a file, commit, push, deploy.
+                With that in mind, posts are plain Markdown files stored alongside the code. Pages are rendered on the
+                server and the whole thing is deployed as a single application. There's no CMS, no database, and
+                nothing here requires JavaScript to read. Fewer moving parts means less to maintain and less to break.
+                Writing a new post is as easy as adding a file, and the site should work just as well on a slow
+                connection or an old phone as it does on a fast laptop.
+            </p>
+            <p>
+                But hang on a minute: <em>if it's meant to be so simple, why build it in Rust?</em> Isn't
+                that overkill for something that could just as easily be a folder of HTML files? Honestly, maybe. But
+                a proper server gives me room to grow, so I can plug in future integrations without rebuilding
+                everything from scratch. I was also learning Rust when I started this, and a project I actually cared about
+                felt like a good learning project.
             </p>
             <p>
                 Ready to dive in? Start with the <a href="/">latest field notes</a>.
