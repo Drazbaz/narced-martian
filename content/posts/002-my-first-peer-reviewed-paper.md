@@ -20,7 +20,7 @@ After university, I worked on several cephalopod behaviour projects with my diss
 
 Since then, I've often thought of my studies as a brief, highly enjoyable period in the past with no real significance for the future. I've watched countless David Attenborough documentaries and wondered whether I would ever contribute anything to science. That thought saddened me, because during my studies I had been so determined that I would. I believed it was my destiny.
 
-Fast forward to this summer. My dissertation supervisor got in touch to ask if I still had copies of our previous research, and the rest is history. My first peer-reviewed paper, <a href="https://www.tandfonline.com/doi/full/10.1080/10236244.2026.2748578" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i>Population-level left-side bias during male-male contests in three species of wild cuttlefish</i></a>, has been published.
+Fast forward to this summer. My dissertation supervisor got in touch to ask if I still had copies of our previous research, and the rest is history. My first peer-reviewed paper, <a href="https://www.tandfonline.com/doi/full/10.1080/10236244.2026.2748578" target="_blank" rel="noopener noreferrer" aria-label="Population-level left-side bias during male-male contests in three species of wild cuttlefish (opens in a new tab)"><i>Population-level left-side bias during male-male contests in three species of wild cuttlefish</i></a>, has been published.
 
 ### Thank you, Gav
 
