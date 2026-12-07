@@ -2,7 +2,7 @@
 index: 1
 title: Narced Martian Launches
 slug: narced-martian-launches
-excerpt: After far too much tinkering, Narced Martian is finally online.
+excerpt: After far too much tinkering, Narced Martian is finally online. A small corner of the internet for diving, cycling, marine biology and software, away from mainstream social media.
 published: 11 October 2026
 tags:
 - site
@@ -16,6 +16,14 @@ After far too much tinkering, Narced Martian, one of many projects I've started,
 
 ![The Narced Martian, a green-skinned Martian in a respirator mask, typing on a laptop in a dark server room while a screen behind shows a successful deployment: build, deploy, live](/static/images/posts/001-narced-martian-launches/lift-off.webp)
 
-Admittedly, I have a persistent habit of starting new projects before finishing old ones. This time, though, I have decided to put that bad habit to bed, to stop endlessly tinkering, and to decide that this site is good enough to deploy as is. And it is good that I have done so, as I have newly learned how to actually put something on the web, which is something I understood previously but never truly practised before. Props to Cloudflare and Railway; the process was pretty simple, and I feel like I have great visibility of useful metrics to make future development decisions with.
+I have a persistent habit of starting new projects before finishing old ones. This time, I decided to break that habit, stop endlessly tinkering, and accept that the site was good enough to ship as it is.
 
-Anyway, narcedmartion.com exists because I wanted a place that is not mainstream social media, which I have lost faith and interest in, to share my thoughts, activities and accomplishments on.
+I'm glad I did, because it finally taught me how to actually put something on the web. I understood the theory but had never really done it myself. Credit to Cloudflare and Railway: the whole process was surprisingly simple, and I now have useful metrics to guide what I build next.
+
+### Why a website?
+
+I wanted somewhere to share my thoughts, activities and accomplishments that isn't mainstream social media, which I've lost both faith and interest in. Here there's no algorithm and no feed, just posts.
+
+Expect writing on software development, scuba diving, cycling, marine biology and whatever projects I'm working on (and hopefully finishing). If you want to know more about the name, it's explained on the [About](/about) page.
+
+Welcome aboard.

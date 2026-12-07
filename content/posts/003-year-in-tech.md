@@ -1,12 +1,14 @@
 ---
 index: 3
-title: Year in Tech 2026 - The Game
+title: "Year in Tech 2026: Turning Our Team Meeting into a Multiplayer Game"
 slug: year-in-tech-2026
-excerpt: I led the year in tech meeting. It was a huge success.
+excerpt: No photos, no PowerPoint skills, and one very risky idea. Instead of the usual slideshow, I built a pixel-art game of our office that 12 colleagues joined to play through the year together.
 published: 06 December 2026
 tags:
 - work
-- meeting
+- game development
+- multiplayer
+- pixel art
 ---
 
 ## Year in Tech 2026 - The Game
