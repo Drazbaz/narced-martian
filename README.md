@@ -52,7 +52,7 @@ Restart the server and the post appears on the site.
 
 ```text
 .
-├── content/      # Markdown posts and pages
+├── content/      # Markdown posts
 ├── src/          # Rust source (routes, rendering, content loading)
 ├── static/       # CSS, images and other static assets
 └── templates/    # Askama HTML templates
