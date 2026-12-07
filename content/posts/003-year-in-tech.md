@@ -29,4 +29,4 @@ It was all or nothing. I could turn up to the office, announce the great change,
 
 Thankfully, it didn't happen. Twelve colleagues joined me in a pixelated reimagining of our office, and together we battled through four challenging quarters of gameplay. It was a hit. Everyone seemed to love it, and I was so chuffed.
 
-![Year in tech testing](/static/images/posts/003-year-in-tech/year_in_tech_testing.webp)
+![A screenshot taken when testing the "SAVE THE OFFICE" objective from the Year in Tech game](/static/images/posts/003-year-in-tech/year_in_tech_testing.webp)
